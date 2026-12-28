@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "interactor-skintokens-guest"
+abstract: "SkinTokens auto-rigging on ggml-rd, built as a sandboxed guest program. The host passes it a mesh and the model's weights, and it returns the rigged model as a GLB."
+type: software
+authors:
+  - family-names: "Lee"
+    given-names: "K. S. Ernest (iFire)"
+license:
+  - Apache-2.0
+  - MIT
+repository-code: "https://github.com/V-Sekai-fire/interactor-skintokens-guest"

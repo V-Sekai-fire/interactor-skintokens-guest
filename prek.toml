@@ -5,6 +5,20 @@
 
 exclude = "^vendor/"
 
+# The shared hygiene hooks of the guest repositories: they report and never rewrite files.
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "check-merge-conflict", args = ["--assume-in-merge"] },
+  { id = "check-case-conflict" },
+  { id = "check-added-large-files", args = ["--maxkb=1024"] },
+  { id = "detect-private-key" },
+  { id = "check-yaml" },
+  { id = "check-toml" },
+  { id = "check-json" },
+  { id = "check-xml" },
+]
+
 [[repos]]
 repo = "https://github.com/pre-commit/mirrors-clang-format"
 rev = "v22.1.5"
