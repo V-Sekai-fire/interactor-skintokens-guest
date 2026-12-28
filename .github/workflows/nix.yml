@@ -85,16 +85,16 @@ jobs:
           stamp=$(date -u -d @"$when" +%Y%m%d%H%M%S)
           tag="v0.0.0-$stamp-${GITHUB_SHA:0:12}"
           mkdir out
-          cp -L result/skintokens.elf result/skintokens.elf.siblings.txt out/
+          cp -L result/skintokens.elf result/skintokens.elf.siblings.txt CITATION.cff out/
           chmod u+w out/*
           cd out
-          sha256sum skintokens.elf skintokens.elf.siblings.txt > SHA256SUMS
+          sha256sum skintokens.elf skintokens.elf.siblings.txt CITATION.cff > SHA256SUMS
           echo "$TOKEN" |
             oras login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           digest=$(oras push \
             "ghcr.io/v-sekai-fire/interactor-skintokens-guest:$tag" \
             --artifact-type application/vnd.v-sekai.guest.elf \
-            skintokens.elf skintokens.elf.siblings.txt SHA256SUMS \
+            skintokens.elf skintokens.elf.siblings.txt CITATION.cff SHA256SUMS \
             --format go-template='{{.digest}}')
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
@@ -127,4 +127,4 @@ jobs:
           gh release create "$TAG" -R "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --title "skintokens.elf $TAG" \
             --notes "Copied from ghcr.io/v-sekai-fire/interactor-skintokens-guest@$DIGEST. Check the files with SHA256SUMS." \
-            skintokens.elf skintokens.elf.siblings.txt SHA256SUMS
+            skintokens.elf skintokens.elf.siblings.txt CITATION.cff SHA256SUMS
