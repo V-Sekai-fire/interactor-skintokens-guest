@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     guest-runtime = {
-      url = "github:V-Sekai-fire/contract-guest-runtime";
+      url = "github:V-Sekai-fire/contract-runtime-guest";
       flake = false;
     };
     ggml-rd = {

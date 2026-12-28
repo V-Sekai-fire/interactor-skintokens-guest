@@ -38,13 +38,13 @@
         "lastModified": 1795376595,
         "narHash": "sha256-ashGEmfOi4gwnaOnUXJQwgqCbJSk4u1MBINThDyQ/UM=",
         "owner": "V-Sekai-fire",
-        "repo": "contract-guest-runtime",
+        "repo": "contract-runtime-guest",
         "rev": "e093f7d2f7fe9c49899195810a765fc29f2f2c82",
         "type": "github"
       },
       "original": {
         "owner": "V-Sekai-fire",
-        "repo": "contract-guest-runtime",
+        "repo": "contract-runtime-guest",
         "type": "github"
       }
     },

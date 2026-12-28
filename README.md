@@ -8,7 +8,13 @@ The guest has no file system. The host reads the mesh and the GGUF metadata for 
 
 ## Build and run
 
-`elixir tools/build.exs` builds `skintokens.elf` with contract-guest-runtime's shared guest build, against the sibling checkouts that the goal manifest puts beside this one. It needs an LLVM clang with the RISC-V target; Apple's clang has none.
+```sh
+tools/build.sh --out build
+```
+
+This writes the ELF with a list of the commits it was built against and the licences of what is linked into it. It finds `contract-runtime-guest` and `repository-riscv64-sysroot` through `GUEST_RUNTIME_ROOT` and `RISCV64_SYSROOT`, or under `WEFT_ROOT`, the goal manifest's workspace.
+
+`elixir tools/build.exs` builds `skintokens.elf` with contract-runtime-guest's shared guest build, against the sibling checkouts that the goal manifest puts beside this one. It needs an LLVM clang with the RISC-V target; Apple's clang has none.
 
 `tests/rig/run_rig.gd` rigs one GLB in a Godot window on a local RenderingDevice:
 
