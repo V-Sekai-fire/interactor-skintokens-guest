@@ -19,6 +19,10 @@ godot --path tests/rig --resolution 64x64 --script run_rig.gd -- \
 
 `--cpu` attaches no RenderingDevice, and ggml-rd then runs its CPU kernels. The `opts` string takes `beams`, `seed`, `temperature` and `max_tokens`. Any other `K=V` is set in the environment, for example `GGML_RD_FAULT=1`.
 
+## Status
+
+The `guest` workflow builds `skintokens.elf` and compares its translated and interpreted runs. The `nix` workflow builds it again with pinned inputs and releases it from `main`.
+
 ## Licence
 
 This repository is dual-licensed under either the Apache License 2.0 (`LICENSE-APACHE`) or the MIT License (`LICENSE-MIT`), at your option. Vendored files keep their own licences: `vendor/skin-tokens-ggml/LICENSE` (Apache-2.0, with upstream notices in its `NOTICE`; SkinTokens is MIT) and the MIT notice in `vendor/nlohmann/json.hpp`.
